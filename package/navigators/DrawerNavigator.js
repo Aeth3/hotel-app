@@ -29,7 +29,7 @@ export default function DrawerNavigator() {
         headerStyle: {
           backgroundColor: "transparent",
         },
-        headerTintColor: COLORS.primary3,
+        headerTintColor: COLORS.white,
         headerTitleStyle: {
           fontWeight: "600",
         },

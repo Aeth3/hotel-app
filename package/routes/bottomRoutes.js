@@ -1,7 +1,7 @@
 export const bottomRoutes = [
     {
         name: "Dashboard",
-        getComponent: () => require("@features/auth/Home/Entry").default,
+        getComponent: () => require("@features/dashboard/DashboardScreen").default,
         options: {
             title: "Dashboard",
             headerShown: false,
@@ -9,7 +9,7 @@ export const bottomRoutes = [
     },
     {
         name: "Housekeeping",
-        getComponent: () => require("../components/screens/HousekeepingScreen").default,
+        getComponent: () => require("@features/housekeeping/HousekeepingScreen").default,
         options: {
             title: "Housekeeping",
             headerShown: false,
@@ -17,7 +17,7 @@ export const bottomRoutes = [
     },
     {
         name: "Front Office",
-        getComponent: () => require("../components/screens/FrontOfficeScreen").default,
+        getComponent: () => require("@features/frontoffice/FrontOfficeScreen").default,
         options: {
             title: "Front Office",
             headerShown: false,

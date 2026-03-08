@@ -1,5 +1,4 @@
 import React from 'react';
-import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
     Home,
@@ -8,6 +7,7 @@ import {
     MessageSquare,
 } from 'lucide-react-native';
 import { bottomRoutes } from '../routes/bottomRoutes';
+import { COLORS } from 'package/src/legacyApp';
 
 const Tab = createBottomTabNavigator();
 
@@ -36,9 +36,10 @@ const IconComponent = ({ name, color, size, focused }) => {
 export default function BottomNavigator({ paddingTop = 0 }) {
     return (
         <Tab.Navigator
+            sceneContainerStyle={{ backgroundColor: '#FFFFFF' }}
             screenOptions={({ route }) => ({
                 headerShown: false,
-                tabBarActiveTintColor: '#16A085',
+                tabBarActiveTintColor: COLORS.primary3,
                 tabBarInactiveTintColor: '#A0A0A0',
                 tabBarStyle: {
                     backgroundColor: '#FFFFFF',

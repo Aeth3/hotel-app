@@ -1,7 +1,7 @@
 export const appRoutes = [
     {
         name: "Home",
-        getComponent: () => require("@features/auth/Home/Entry").default,
+        getComponent: () => require("../navigators/BottomNavigator").default,
         options: {
             title: "Home",
             headerShown: false,
