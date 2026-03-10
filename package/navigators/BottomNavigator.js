@@ -39,10 +39,10 @@ export default function BottomNavigator({ paddingTop = 0 }) {
             sceneContainerStyle={{ backgroundColor: '#FFFFFF' }}
             screenOptions={({ route }) => ({
                 headerShown: false,
-                tabBarActiveTintColor: COLORS.primary3,
-                tabBarInactiveTintColor: '#A0A0A0',
+                tabBarActiveTintColor: COLORS.white,
+                tabBarInactiveTintColor: '#aaa',
                 tabBarStyle: {
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: '#2E2F7E',
                     borderTopWidth: 1,
                     borderTopColor: '#F0F0F0',
                     paddingTop: 8,

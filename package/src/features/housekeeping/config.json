@@ -1,0 +1,54 @@
+{
+    "metrics": [
+        {
+            "label": "Total Rooms",
+            "value": "150",
+            "delta": "+4% vs last 7 days",
+            "icon": "grid"
+        },
+        {
+            "label": "Occupied",
+            "value": "110",
+            "delta": "+2% vs last 7 days",
+            "icon": "bed"
+        },
+        {
+            "label": "Cleaning in Progress",
+            "value": "18",
+            "delta": "+5% vs last 7 days",
+            "icon": "clean"
+        },
+        {
+            "label": "Out of Service",
+            "value": "3",
+            "delta": "-1% vs last 7 days",
+            "icon": "alert"
+        }
+    ],
+    "rooms": [
+        {
+            "number": "101",
+            "type": "King",
+            "status": "Occupied",
+            "color": "#3B3E9F"
+        },
+        {
+            "number": "102",
+            "type": "Twin",
+            "status": "Cleaning",
+            "color": "#2EAE7E"
+        },
+        {
+            "number": "103",
+            "type": "Queen",
+            "status": "Vacant",
+            "color": "#8ADCC1"
+        },
+        {
+            "number": "104",
+            "type": "Suite",
+            "status": "O.O.O",
+            "color": "#F39B3D"
+        }
+    ]
+}

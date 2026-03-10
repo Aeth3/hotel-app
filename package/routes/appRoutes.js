@@ -15,5 +15,13 @@ export const appRoutes = [
             headerShown: false,
         },
     },
+    {
+        name: "RoomDetail",
+        getComponent: () => require("../src/features/room/RoomScreen").default,
+        options: {
+            title: "Room Details",
+            headerShown: false,
+        },
+    },
 ];
 

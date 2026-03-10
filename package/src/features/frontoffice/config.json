@@ -1,0 +1,45 @@
+{
+    "guests": [
+        {
+            "name": "Catherine Myers",
+            "room": "203 - Queen",
+            "tag": {
+                "label": "Clean",
+                "color": "#0C8A5C"
+            },
+            "note": "Departs Tomorrow",
+            "noteColor": "#F39B3D"
+        },
+        {
+            "name": "James Lee",
+            "room": "214 - King",
+            "tag": {
+                "label": "Dirty",
+                "color": "#C13B3B"
+            },
+            "note": "Inspected",
+            "noteColor": "#1E5AAE"
+        },
+        {
+            "name": "Amy Wright",
+            "room": "405 - Suite",
+            "tag": {
+                "label": "Info Pending",
+                "color": "#C9CEDB",
+                "text": "#4B5565"
+            },
+            "note": "Balance Due",
+            "noteColor": "#C13B3B"
+        },
+        {
+            "name": "Lisa Chen",
+            "room": "102 - Twin",
+            "tag": {
+                "label": "Late Check-Out",
+                "color": "#6E5AD8"
+            },
+            "note": "Late Check-Out",
+            "noteColor": "#6E5AD8"
+        }
+    ]
+}

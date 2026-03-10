@@ -1,0 +1,110 @@
+{
+    "dailyMetrics": [
+        {
+            "label": "Revenue",
+            "value": "$72,430",
+            "icon": "DollarSign",
+            "bgColor": "#21C48B",
+            "iconColor": "#FFFFFF"
+        },
+        {
+            "label": "Occupancy",
+            "value": "86%",
+            "icon": "Percent",
+            "bgColor": "#F6A046",
+            "iconColor": "#FFFFFF"
+        },
+        {
+            "label": "Arrivals",
+            "value": "120",
+            "icon": "ArrowUpRight",
+            "bgColor": "#FF8A3D",
+            "iconColor": "#FFFFFF"
+        },
+        {
+            "label": "Departures",
+            "value": "95",
+            "icon": "ArrowDownRight",
+            "bgColor": "#E0A800",
+            "iconColor": "#FFFFFF"
+        }
+    ],
+    "trendData": [
+        {
+            "day": "M",
+            "value": 50
+        },
+        {
+            "day": "T",
+            "value": 45
+        },
+        {
+            "day": "W",
+            "value": 60
+        },
+        {
+            "day": "T",
+            "value": 55
+        },
+        {
+            "day": "F",
+            "value": 70
+        },
+        {
+            "day": "S",
+            "value": 65
+        },
+        {
+            "day": "S",
+            "value": 75
+        }
+    ],
+    "roomStatus": [
+        {
+            "label": "Clean",
+            "value": 85,
+            "color": "#21C48B",
+            "percentage": 85
+        },
+        {
+            "label": "Dirty",
+            "value": 20,
+            "color": "#FF6B6B",
+            "percentage": 20
+        },
+        {
+            "label": "OOO",
+            "value": 10,
+            "color": "#FFD93D",
+            "percentage": 10
+        },
+        {
+            "label": "OOS",
+            "value": 5,
+            "color": "#FFA500",
+            "percentage": 5
+        }
+    ],
+    "revenueSources": [
+        {
+            "label": "OTA",
+            "height": 60,
+            "color": "#334155"
+        },
+        {
+            "label": "Website",
+            "height": 75,
+            "color": "#21C48B"
+        },
+        {
+            "label": "Direct",
+            "height": 50,
+            "color": "#F6A046"
+        },
+        {
+            "label": "Other",
+            "height": 40,
+            "color": "#FFD93D"
+        }
+    ]
+}

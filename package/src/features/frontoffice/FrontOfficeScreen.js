@@ -1,42 +1,13 @@
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import Screen from "../../../components/layout/Screen";
-
-const guests = [
-    {
-        name: "Catherine Myers",
-        room: "203 - Queen",
-        tag: { label: "Clean", color: "#0C8A5C" },
-        note: "Departs Tomorrow",
-        noteColor: "#F39B3D",
-    },
-    {
-        name: "James Lee",
-        room: "214 - King",
-        tag: { label: "Dirty", color: "#C13B3B" },
-        note: "Inspected",
-        noteColor: "#1E5AAE",
-    },
-    {
-        name: "Amy Wright",
-        room: "405 - Suite",
-        tag: { label: "Info Pending", color: "#C9CEDB", text: "#4B5565" },
-        note: "Balance Due",
-        noteColor: "#C13B3B",
-    },
-    {
-        name: "Lisa Chen",
-        room: "102 - Twin",
-        tag: { label: "Late Check-Out", color: "#6E5AD8" },
-        note: "Late Check-Out",
-        noteColor: "#6E5AD8",
-    },
-];
+import { useFrontOfficeController } from "./controllers/FrontOfficeController";
 
 export default function FrontOfficeScreen() {
+    const { guests } = useFrontOfficeController();
     return (
         <Screen>
-            <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.scrollView} contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
                 <LinearGradient colors={["#2E2F7E", "#3A46B3"]} style={styles.header}>
                     <View style={styles.brandRow}>
                         <View style={styles.brandBadge}>
@@ -47,68 +18,71 @@ export default function FrontOfficeScreen() {
                     <Text style={styles.headerTitle}>Front Office</Text>
                 </LinearGradient>
 
-                <View style={styles.cardStack}>
-                    <View style={styles.roomCard}>
-                        <Text style={styles.roomLabel}>Room 101</Text>
-                        <View style={styles.cleanBanner}>
-                            <Text style={styles.cleanText}>CLEAN</Text>
+                <View style={styles.section}>
+                    <Text style={styles.cardSectionTitle}>Room Overview</Text>
+                    <View style={styles.cardStack}>
+                        <View style={styles.roomCard}>
+                            <Text style={styles.roomLabel}>Room 101</Text>
+                            <View style={styles.cleanBanner}>
+                                <Text style={styles.cleanText}>CLEAN</Text>
+                            </View>
                         </View>
-                    </View>
 
-                    <View style={styles.detailsCard}>
-                        <Text style={styles.detailsTitle}>Details</Text>
-                        <View style={styles.detailRow}>
-                            <Text style={styles.detailLabel}>Assigned to</Text>
-                            <Text style={styles.detailValue}>Julia O.</Text>
+                        <View style={styles.detailsCard}>
+                            <Text style={styles.detailsTitle}>Details</Text>
+                            <View style={styles.detailRow}>
+                                <Text style={styles.detailLabel}>Assigned to</Text>
+                                <Text style={styles.detailValue}>Julia O.</Text>
+                            </View>
+                            <View style={styles.detailRow}>
+                                <Text style={styles.detailLabel}>Departs Tomorrow</Text>
+                                <Text style={styles.detailValue}>10:24 AM</Text>
+                            </View>
+                            <View style={styles.detailRow}>
+                                <Text style={styles.detailLabel}>Room Notes</Text>
+                                <Text style={styles.detailValue}>VIP guest arriving at 3 PM</Text>
+                            </View>
                         </View>
-                        <View style={styles.detailRow}>
-                            <Text style={styles.detailLabel}>Departs Tomorrow</Text>
-                            <Text style={styles.detailValue}>10:24 AM</Text>
-                        </View>
-                        <View style={styles.detailRow}>
-                            <Text style={styles.detailLabel}>Room Notes</Text>
-                            <Text style={styles.detailValue}>VIP guest arriving at 3 PM</Text>
-                        </View>
-                    </View>
 
-                    <View style={styles.searchCard}>
-                        <TextInput
-                            placeholder="Search guests"
-                            placeholderTextColor="#9AA1B3"
-                            style={styles.searchInput}
-                        />
-                    </View>
+                        <View style={styles.searchCard}>
+                            <TextInput
+                                placeholder="Search guests"
+                                placeholderTextColor="#9AA1B3"
+                                style={styles.searchInput}
+                            />
+                        </View>
 
-                    <View style={styles.guestsCard}>
-                        {guests.map((guest) => (
-                            <View key={guest.name} style={styles.guestRow}>
-                                <View style={styles.guestInfo}>
-                                    <Text style={styles.guestName}>{guest.name}</Text>
-                                    <Text style={styles.guestRoom}>{guest.room}</Text>
-                                    <View style={styles.noteRow}>
-                                        <View style={styles.noteDot} />
-                                        <Text style={[styles.guestNote, { color: guest.noteColor }]}>
-                                            {guest.note}
+                        <View style={styles.guestsCard}>
+                            {guests.map((guest) => (
+                                <View key={guest.name} style={styles.guestRow}>
+                                    <View style={styles.guestInfo}>
+                                        <Text style={styles.guestName}>{guest.name}</Text>
+                                        <Text style={styles.guestRoom}>{guest.room}</Text>
+                                        <View style={styles.noteRow}>
+                                            <View style={styles.noteDot} />
+                                            <Text style={[styles.guestNote, { color: guest.noteColor }]}>
+                                                {guest.note}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                    <View
+                                        style={[
+                                            styles.statusPill,
+                                            { backgroundColor: guest.tag.color },
+                                        ]}
+                                    >
+                                        <Text
+                                            style={[
+                                                styles.statusText,
+                                                guest.tag.text ? { color: guest.tag.text } : null,
+                                            ]}
+                                        >
+                                            {guest.tag.label}
                                         </Text>
                                     </View>
                                 </View>
-                                <View
-                                    style={[
-                                        styles.statusPill,
-                                        { backgroundColor: guest.tag.color },
-                                    ]}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.statusText,
-                                            guest.tag.text ? { color: guest.tag.text } : null,
-                                        ]}
-                                    >
-                                        {guest.tag.label}
-                                    </Text>
-                                </View>
-                            </View>
-                        ))}
+                            ))}
+                        </View>
                     </View>
                 </View>
             </ScrollView>
@@ -117,10 +91,25 @@ export default function FrontOfficeScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: {
+    scrollView: {
         flex: 1,
+        backgroundColor: "#F6F7FB",
+    },
+    container: {
+        flexGrow: 1,
         paddingBottom: 32,
         backgroundColor: "#F6F7FB",
+    },
+    section: {
+        marginTop: 16,
+        paddingHorizontal: 20,
+    },
+    cardSectionTitle: {
+        fontSize: 16,
+        color: "#1E2238",
+        fontWeight: "700",
+        marginBottom: 12,
+        alignSelf: "flex-start",
     },
     header: {
         paddingTop: 36,
@@ -158,13 +147,13 @@ const styles = StyleSheet.create({
         fontWeight: "700",
     },
     cardStack: {
-        paddingHorizontal: 20,
-        marginTop: -16,
+        marginTop: -8,
     },
     roomCard: {
         backgroundColor: "#FFFFFF",
-        borderRadius: 18,
+        borderRadius: 16,
         padding: 16,
+        marginBottom: 16,
         shadowColor: "#1E1B4B",
         shadowOpacity: 0.08,
         shadowRadius: 12,
@@ -190,10 +179,10 @@ const styles = StyleSheet.create({
         fontSize: 15,
     },
     detailsCard: {
-        marginTop: 14,
         backgroundColor: "#FFFFFF",
-        borderRadius: 18,
+        borderRadius: 16,
         padding: 16,
+        marginBottom: 16,
         shadowColor: "#1E1B4B",
         shadowOpacity: 0.08,
         shadowRadius: 12,
@@ -222,16 +211,16 @@ const styles = StyleSheet.create({
         fontWeight: "600",
     },
     searchCard: {
-        marginTop: 14,
         backgroundColor: "#FFFFFF",
-        borderRadius: 14,
+        borderRadius: 16,
         paddingHorizontal: 12,
         paddingVertical: 10,
+        marginBottom: 16,
         shadowColor: "#1E1B4B",
-        shadowOpacity: 0.06,
-        shadowRadius: 10,
-        shadowOffset: { width: 0, height: 4 },
-        elevation: 2,
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 6 },
+        elevation: 3,
     },
     searchInput: {
         fontSize: 12,
@@ -239,9 +228,8 @@ const styles = StyleSheet.create({
         padding: 0,
     },
     guestsCard: {
-        marginTop: 14,
         backgroundColor: "#FFFFFF",
-        borderRadius: 18,
+        borderRadius: 16,
         padding: 16,
         shadowColor: "#1E1B4B",
         shadowOpacity: 0.08,

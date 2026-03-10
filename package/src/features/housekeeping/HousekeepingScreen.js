@@ -1,25 +1,14 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import Screen from "../../../components/layout/Screen";
-
-const metrics = [
-    { label: "Total Rooms", value: "150", delta: "+4% vs last 7 days", icon: "grid" },
-    { label: "Occupied", value: "110", delta: "+2% vs last 7 days", icon: "bed" },
-    { label: "Cleaning in Progress", value: "18", delta: "+5% vs last 7 days", icon: "clean" },
-    { label: "Out of Service", value: "3", delta: "-1% vs last 7 days", icon: "alert" },
-];
-
-const rooms = [
-    { number: "101", type: "King", status: "Occupied", color: "#3B3E9F" },
-    { number: "102", type: "Twin", status: "Cleaning", color: "#2EAE7E" },
-    { number: "103", type: "Queen", status: "Vacant", color: "#8ADCC1" },
-    { number: "104", type: "Suite", status: "O.O.O", color: "#F39B3D" },
-];
+import { useNavigation } from "@react-navigation/native";
+import { useHousekeepingController } from "./controllers/HousekeepingController";
 
 export default function HousekeepingScreen() {
+    const { metrics, rooms, handleInspect } = useHousekeepingController();
     return (
-        <Screen>
-            <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+        <Screen style={styles.screenContainer}>
+            <ScrollView style={styles.scrollView} contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
                 <LinearGradient colors={["#2E2F7E", "#3A46B3"]} style={styles.header}>
                     <View style={styles.brandRow}>
                         <View style={styles.brandBadge}>
@@ -63,14 +52,43 @@ export default function HousekeepingScreen() {
                         </View>
                     ))}
                 </View>
-            </ScrollView>
-        </Screen>
+                <View style={styles.tableCard}>
+                    <Text style={styles.tableTitle}>Room List</Text>
+                    <View style={styles.tableHeader}>
+                        <Text style={[styles.tableHeaderText, { width: "25%" }]}>Room</Text>
+                        <Text style={[styles.tableHeaderText, { width: "25%" }]}>Type</Text>
+                        <Text style={[styles.tableHeaderText, { width: "25%" }]}>Status</Text>
+                        <Text style={[styles.tableHeaderText, { width: "25%" }]}>Action</Text>
+                    </View>
+                    {rooms.map((room) => (
+                        <View key={room.number + "list"} style={styles.tableRow}>
+                            <Text style={[styles.roomNumber, { width: "25%" }]}>{room.number}</Text>
+                            <Text style={[styles.roomType, { width: "25%" }]}>{room.type}</Text>
+                            <View style={[styles.statusPill, { width: "25%", backgroundColor: room.color }]}>
+                                <Text style={styles.statusText}>{room.status}</Text>
+                            </View>
+                            <TouchableOpacity style={{ width: "25%", alignItems: "center" }} onPress={() => handleInspect(room)}>
+                                <Text style={styles.actionButtonText}>Inspect</Text>
+                            </TouchableOpacity>
+                        </View>
+                    ))}
+                </View>
+            </ScrollView >
+        </Screen >
     );
 }
 
 const styles = StyleSheet.create({
-    container: {
+    screenContainer: {
         flex: 1,
+        backgroundColor: "#F6F7FB",
+    },
+    scrollView: {
+        flex: 1,
+        backgroundColor: "#F6F7FB",
+    },
+    container: {
+        flexGrow: 1,
         paddingBottom: 32,
         backgroundColor: "#F6F7FB",
     },
@@ -118,7 +136,7 @@ const styles = StyleSheet.create({
     },
     metricCard: {
         backgroundColor: "#FFFFFF",
-        borderRadius: 18,
+        borderRadius: 16,
         padding: 16,
         width: "48%",
         marginBottom: 14,
@@ -185,7 +203,7 @@ const styles = StyleSheet.create({
         marginTop: 12,
         marginHorizontal: 20,
         backgroundColor: "#FFFFFF",
-        borderRadius: 20,
+        borderRadius: 16,
         padding: 16,
         shadowColor: "#1E1B4B",
         shadowOpacity: 0.08,
@@ -201,19 +219,21 @@ const styles = StyleSheet.create({
     },
     tableHeader: {
         flexDirection: "row",
-        justifyContent: "space-between",
         marginBottom: 10,
+        justifyContent: "flex-start",
     },
     tableHeaderText: {
         fontSize: 11,
         color: "#7A7F9A",
         fontWeight: "600",
         width: "30%",
+        textAlign: "center",
     },
     tableRow: {
         flexDirection: "row",
         alignItems: "center",
         paddingVertical: 6,
+        justifyContent: "flex-start",
     },
     roomNumber: {
         width: "30%",
@@ -237,5 +257,16 @@ const styles = StyleSheet.create({
         color: "#FFFFFF",
         fontSize: 11,
         fontWeight: "700",
+    },
+    actionButtonText: {
+        fontSize: 11,
+        color: "#16A085",
+        fontWeight: "600",
+        paddingVertical: 4,
+        paddingHorizontal: 8,
+        borderRadius: 6,
+        borderWidth: 1,
+        borderColor: "#16A085",
+        overflow: "hidden",
     },
 });

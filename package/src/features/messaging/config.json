@@ -1,0 +1,49 @@
+{
+    "conversations": [
+        {
+            "id": "1",
+            "name": "Catherine Myers",
+            "role": "Guest",
+            "lastMessage": "Could you please send extra towels to room 203?",
+            "timestamp": "2 min ago",
+            "unread": true,
+            "avatar": "👩‍🦱"
+        },
+        {
+            "id": "2",
+            "name": "James Lee",
+            "role": "Guest",
+            "lastMessage": "What time is checkout tomorrow?",
+            "timestamp": "15 min ago",
+            "unread": true,
+            "avatar": "👨‍💼"
+        },
+        {
+            "id": "3",
+            "name": "Amy Wright",
+            "role": "Guest",
+            "lastMessage": "Thanks for fixing the WiFi!",
+            "timestamp": "1 hour ago",
+            "unread": false,
+            "avatar": "👩‍🦰"
+        },
+        {
+            "id": "4",
+            "name": "Lisa Chen",
+            "role": "Guest",
+            "lastMessage": "Can I extend my stay?",
+            "timestamp": "3 hours ago",
+            "unread": false,
+            "avatar": "👨"
+        },
+        {
+            "id": "5",
+            "name": "Front Desk",
+            "role": "Department",
+            "lastMessage": "All rooms checked in for today",
+            "timestamp": "5 hours ago",
+            "unread": false,
+            "avatar": "🛎️"
+        }
+    ]
+}

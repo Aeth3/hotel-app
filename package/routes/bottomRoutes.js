@@ -25,7 +25,7 @@ export const bottomRoutes = [
     },
     {
         name: "Messaging",
-        getComponent: () => require("../components/screens/MessagingScreen").default,
+        getComponent: () => require("@features/messaging/MessagingScreen").default,
         options: {
             title: "Messaging",
             headerShown: false,
