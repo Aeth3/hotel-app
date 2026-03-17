@@ -1,98 +1,122 @@
 
 import { ArrowDownRight, ArrowUpRight, DollarSign, Percent } from "lucide-react-native";
-import dashboardConfig from "../config.json";
+import { useState, useEffect } from "react";
+import { ROOM_STATUS } from "../../../constants/roomStatus";
+import { getAllRooms, getAllCheckIns } from "../../../../lib/dbQueries";
 
-const iconMap = {
-    DollarSign,
-    Percent,
-    ArrowUpRight,
-    ArrowDownRight,
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+const toDateString = (date) => date.toISOString().split("T")[0];
+
+const getDayLabel = (date) => ["S", "M", "T", "W", "T", "F", "S"][date.getDay()];
+
+const getLast7Days = () => {
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        days.push(d);
+    }
+    return days;
 };
 
-const defaultDailyMetrics = [
-    { label: "Revenue", value: "$0", icon: "DollarSign", bgColor: "#21C48B", iconColor: "#FFFFFF" },
-    { label: "Occupancy", value: "0%", icon: "Percent", bgColor: "#F6A046", iconColor: "#FFFFFF" },
-    { label: "Arrivals", value: "0", icon: "ArrowUpRight", bgColor: "#FF8A3D", iconColor: "#FFFFFF" },
-    { label: "Departures", value: "0", icon: "ArrowDownRight", bgColor: "#E0A800", iconColor: "#FFFFFF" },
+const toPercent = (count, total) =>
+    total > 0 ? Math.round((count / total) * 100) : 0;
+
+// ─── Clean statuses (Vacant / Clean / Inspected) ──────────────────────────────
+const CLEAN_STATUSES = [ROOM_STATUS.VACANT, ROOM_STATUS.CLEAN, ROOM_STATUS.INSPECTED];
+const DIRTY_STATUSES = [ROOM_STATUS.CLEANING, ROOM_STATUS.DIRTY];
+
+// ─── Initial (empty) state ────────────────────────────────────────────────────
+
+const INITIAL_METRICS = [
+    { label: "Occupancy", value: "—", icon: ArrowUpRight, bgColor: "#F6A046", iconColor: "#FFFFFF" },
+    { label: "Arrivals", value: "—", icon: ArrowUpRight, bgColor: "#FF8A3D", iconColor: "#FFFFFF" },
+    { label: "Departures", value: "—", icon: ArrowDownRight, bgColor: "#E0A800", iconColor: "#FFFFFF" },
+    { label: "Rooms", value: "—", icon: DollarSign, bgColor: "#21C48B", iconColor: "#FFFFFF" },
 ];
 
-const defaultTrendData = [
-    { day: "M", value: 0 },
-    { day: "T", value: 0 },
-    { day: "W", value: 0 },
-    { day: "T", value: 0 },
-    { day: "F", value: 0 },
-    { day: "S", value: 0 },
-    { day: "S", value: 0 },
+const INITIAL_TREND = getLast7Days().map((d) => ({ day: getDayLabel(d), value: 0 }));
+
+const INITIAL_ROOM_STATUS = [
+    { label: ROOM_STATUS.CLEAN, value: 0, color: "#21C48B", percentage: 0 },
+    { label: ROOM_STATUS.DIRTY, value: 0, color: "#FF6B6B", percentage: 0 },
+    { label: ROOM_STATUS.OUT_OF_ORDER, value: 0, color: "#FFD93D", percentage: 0 },
+    { label: ROOM_STATUS.OUT_OF_SERVICE, value: 0, color: "#FFA500", percentage: 0 },
 ];
 
-const defaultRoomStatus = [
-    { label: "Clean", value: 0, color: "#21C48B", percentage: 0 },
-    { label: "Dirty", value: 0, color: "#FF6B6B", percentage: 0 },
-    { label: "OOO", value: 0, color: "#FFD93D", percentage: 0 },
-    { label: "OOS", value: 0, color: "#FFA500", percentage: 0 },
-];
-
-const defaultRevenueSources = [
-    { label: "OTA", height: 0, color: "#334155" },
-    { label: "Website", height: 0, color: "#21C48B" },
-    { label: "Direct", height: 0, color: "#F6A046" },
-    { label: "Other", height: 0, color: "#FFD93D" },
-];
-
-const toNumber = (value, fallback = 0) => {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : fallback;
-};
-
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+// ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export const useDashboardController = () => {
-    const {
-        dailyMetrics: rawDailyMetrics,
-        trendData: rawTrendData,
-        roomStatus: rawRoomStatus,
-        revenueSources: rawRevenueSources,
-    } = dashboardConfig || {};
+    const [dailyMetrics, setDailyMetrics] = useState(INITIAL_METRICS);
+    const [trendData, setTrendData] = useState(INITIAL_TREND);
+    const [roomStatus, setRoomStatus] = useState(INITIAL_ROOM_STATUS);
+    const [revenueSources] = useState([
+        { label: "OTA", amount: 0, height: 0, color: "#334155", displayValue: "N/A", share: 0, shareLabel: "0%" },
+        { label: "Website", amount: 0, height: 0, color: "#21C48B", displayValue: "N/A", share: 0, shareLabel: "0%" },
+        { label: "Direct", amount: 0, height: 0, color: "#F6A046", displayValue: "N/A", share: 0, shareLabel: "0%" },
+        { label: "Other", amount: 0, height: 0, color: "#FFD93D", displayValue: "N/A", share: 0, shareLabel: "0%" },
+    ]);
 
-    const dailyMetrics = Array.isArray(rawDailyMetrics) && rawDailyMetrics.length > 0
-        ? rawDailyMetrics
-        : defaultDailyMetrics;
-    const trendData = Array.isArray(rawTrendData) && rawTrendData.length > 0
-        ? rawTrendData
-        : defaultTrendData;
-    const roomStatus = Array.isArray(rawRoomStatus) && rawRoomStatus.length > 0
-        ? rawRoomStatus
-        : defaultRoomStatus;
-    const revenueSources = Array.isArray(rawRevenueSources) && rawRevenueSources.length > 0
-        ? rawRevenueSources
-        : defaultRevenueSources;
+    useEffect(() => {
+        const load = async () => {
+            try {
+                const [rooms, checkIns] = await Promise.all([getAllRooms(), getAllCheckIns()]);
+                const today = toDateString(new Date());
+                const totalRooms = rooms.length;
 
-    const metricsWithIcons = dailyMetrics.map((item) => ({
-        ...item,
-        icon: iconMap[item?.icon] || DollarSign,
-    }));
+                // ── Occupancy ─────────────────────────────────────────────────
+                const occupiedCount = rooms.filter((r) => r.status === ROOM_STATUS.OCCUPIED).length;
+                const occupancyPct = toPercent(occupiedCount, totalRooms);
 
-    const normalizedTrendData = trendData.map((item) => ({
-        day: typeof item?.day === "string" && item.day.length > 0 ? item.day : "-",
-        value: clamp(toNumber(item?.value, 0), 0, 1000),
-    }));
+                // ── Arrivals / Departures today ───────────────────────────────
+                const arrivalsToday = checkIns.filter(
+                    (ci) => ci.check_in_date === today && ci.status === "checked_in"
+                ).length;
+                const departuresToday = checkIns.filter(
+                    (ci) => ci.check_out_date === today || ci.status === "checked_out"
+                ).length;
 
-    const normalizedRoomStatus = roomStatus.map((item) => ({
-        ...item,
-        value: toNumber(item?.value, 0),
-        percentage: clamp(toNumber(item?.percentage, 0), 0, 100),
-    }));
+                setDailyMetrics([
+                    { label: "Occupancy", value: `${occupancyPct}%`, icon: Percent, bgColor: "#F6A046", iconColor: "#FFFFFF" },
+                    { label: "Arrivals", value: String(arrivalsToday), icon: ArrowUpRight, bgColor: "#FF8A3D", iconColor: "#FFFFFF" },
+                    { label: "Departures", value: String(departuresToday), icon: ArrowDownRight, bgColor: "#E0A800", iconColor: "#FFFFFF" },
+                    { label: "Rooms", value: String(totalRooms), icon: DollarSign, bgColor: "#21C48B", iconColor: "#FFFFFF" },
+                ]);
 
-    const normalizedRevenueSources = revenueSources.map((item) => ({
-        ...item,
-        height: clamp(toNumber(item?.height, 0), 0, 100),
-    }));
+                // ── Room status breakdown ──────────────────────────────────────
+                const cleanCount = rooms.filter((r) => CLEAN_STATUSES.includes(r.status)).length;
+                const dirtyCount = rooms.filter((r) => DIRTY_STATUSES.includes(r.status)).length;
+                const ooCount = rooms.filter((r) => r.status === ROOM_STATUS.OUT_OF_ORDER).length;
+                const oosCount = rooms.filter((r) => r.status === ROOM_STATUS.OUT_OF_SERVICE).length;
 
-    return {
-        dailyMetrics: metricsWithIcons,
-        trendData: normalizedTrendData,
-        roomStatus: normalizedRoomStatus,
-        revenueSources: normalizedRevenueSources,
-    };
+                setRoomStatus([
+                    { label: ROOM_STATUS.CLEAN, value: cleanCount, color: "#21C48B", percentage: toPercent(cleanCount, totalRooms) },
+                    { label: ROOM_STATUS.DIRTY, value: dirtyCount, color: "#FF6B6B", percentage: toPercent(dirtyCount, totalRooms) },
+                    { label: ROOM_STATUS.OUT_OF_ORDER, value: ooCount, color: "#FFD93D", percentage: toPercent(ooCount, totalRooms) },
+                    { label: ROOM_STATUS.OUT_OF_SERVICE, value: oosCount, color: "#FFA500", percentage: toPercent(oosCount, totalRooms) },
+                ]);
+
+                // ── 7-Day trend: active occupied check-ins per day ────────────
+                const trend = getLast7Days().map((date) => {
+                    const ds = toDateString(date);
+                    const occupied = checkIns.filter(
+                        (ci) =>
+                            ci.check_in_date <= ds &&
+                            (ci.check_out_date == null || ci.check_out_date >= ds) &&
+                            ci.status !== "cancelled"
+                    ).length;
+                    return { day: getDayLabel(date), value: occupied };
+                });
+                setTrendData(trend);
+
+            } catch (err) {
+                console.error("[DashboardController] Failed to load data:", err);
+            }
+        };
+
+        load();
+    }, []);
+
+    return { dailyMetrics, trendData, roomStatus, revenueSources };
 };

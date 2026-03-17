@@ -40,6 +40,17 @@
             },
             "note": "Late Check-Out",
             "noteColor": "#6E5AD8"
+        },
+        {
+            "name": "Room 310",
+            "room": "310 - King",
+            "tag": {
+                "label": "Out of Service",
+                "color": "#F0A500",
+                "text": "#FFFFFF"
+            },
+            "note": "Maintenance Required",
+            "noteColor": "#C13B3B"
         }
     ]
 }

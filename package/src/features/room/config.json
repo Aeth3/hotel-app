@@ -1,0 +1,28 @@
+{
+    "departments": [
+        {
+            "id": 1,
+            "name": "Housekeeping"
+        },
+        {
+            "id": 2,
+            "name": "Maintenance"
+        },
+        {
+            "id": 3,
+            "name": "Front Desk"
+        },
+        {
+            "id": 4,
+            "name": "Food & Beverage"
+        },
+        {
+            "id": 5,
+            "name": "Security"
+        },
+        {
+            "id": 6,
+            "name": "Other"
+        }
+    ]
+}

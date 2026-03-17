@@ -3,6 +3,14 @@ import LinearGradient from "react-native-linear-gradient";
 import { LineChart } from "react-native-chart-kit";
 import { DollarSign, Percent, ArrowUpRight, ArrowDownRight } from "lucide-react-native";
 import Screen from "../../../components/layout/Screen";
+import { GlobalStyleValues } from "../../../theme/GlobalStyles";
+
+const getMetricCardStyle = (backgroundColor) => [styles.metricCard, { backgroundColor }];
+const getRoomStatusFillStyle = (percentage, backgroundColor) => [
+    styles.roomStatusFill,
+    { width: `${percentage}%`, backgroundColor },
+];
+const getRevenueBarStyle = (height, backgroundColor) => [styles.revenueBar, { height, backgroundColor }];
 
 const dailyMetrics = [
     { label: "Revenue", value: "$72,430", icon: DollarSign, bgColor: "#21C48B", iconColor: "#FFFFFF" },
@@ -24,8 +32,8 @@ const trendData = [
 const roomStatus = [
     { label: "Clean", value: 85, color: "#21C48B", percentage: 85 },
     { label: "Dirty", value: 20, color: "#FF6B6B", percentage: 20 },
-    { label: "OOO", value: 10, color: "#FFD93D", percentage: 10 },
-    { label: "OOS", value: 5, color: "#FFA500", percentage: 5 },
+    { label: "Out of Order", value: 10, color: "#FFD93D", percentage: 10 },
+    { label: "Out of Service", value: 5, color: "#FFA500", percentage: 5 },
 ];
 
 const revenueSources = [
@@ -51,6 +59,7 @@ export default function ReportsScreen() {
                         </View>
                     </View>
                     <Text style={styles.headerTitle}>Reports</Text>
+                    <Text style={styles.headerSubtitle}>Review revenue, occupancy, and operational performance insights.</Text>
                 </LinearGradient>
 
                 <View style={styles.cardsGrid}>
@@ -59,7 +68,7 @@ export default function ReportsScreen() {
                         {dailyMetrics.map((item) => {
                             const Icon = item.icon;
                             return (
-                                <View key={item.label} style={[styles.metricCard, { backgroundColor: item.bgColor }]}>
+                                <View key={item.label} style={getMetricCardStyle(item.bgColor)}>
                                     <View style={styles.iconBadge}>
                                         <Icon size={18} color={item.iconColor} strokeWidth={2.5} />
                                     </View>
@@ -102,17 +111,14 @@ export default function ReportsScreen() {
                                 }
                             }}
                             bezier
-                            style={{
-                                marginVertical: 8,
-                                borderRadius: 16
-                            }}
+                            style={styles.trendChart}
                         />
                     </View>
                 </View>
 
                 <View style={styles.twoColumnSection}>
                     <View style={styles.column}>
-                        <View style={[styles.chartCard, { alignItems: "stretch" }]}>
+                        <View style={styles.chartCardStretch}>
                             <Text style={styles.cardSectionTitle}>Room Status</Text>
                             {roomStatus.map((room) => (
                                 <View key={room.label} style={styles.roomStatusRow}>
@@ -122,12 +128,7 @@ export default function ReportsScreen() {
                                     </View>
 
                                     <View style={styles.roomStatusBar}>
-                                        <View
-                                            style={[
-                                                styles.roomStatusFill,
-                                                { width: `${room.percentage}%`, backgroundColor: room.color },
-                                            ]}
-                                        />
+                                        <View style={getRoomStatusFillStyle(room.percentage, room.color)} />
                                     </View>
                                 </View>
                             ))}
@@ -141,12 +142,7 @@ export default function ReportsScreen() {
                                 {revenueSources.map((source) => (
                                     <View key={source.label} style={styles.revenueItem}>
                                         <View style={styles.revenueBarContainer}>
-                                            <View
-                                                style={[
-                                                    styles.revenueBar,
-                                                    { height: source.height, backgroundColor: source.color },
-                                                ]}
-                                            />
+                                            <View style={getRevenueBarStyle(source.height, source.color)} />
                                         </View>
                                     </View>
                                 ))}
@@ -177,65 +173,46 @@ export default function ReportsScreen() {
 
 const styles = StyleSheet.create({
     scrollView: {
-        flex: 1,
-        backgroundColor: "#F6F7FB",
+        ...GlobalStyleValues.appScroll,
     },
     container: {
-        flexGrow: 1,
-        paddingBottom: 32,
-        backgroundColor: "#F6F7FB",
+        ...GlobalStyleValues.appScrollContent,
     },
     header: {
-        paddingTop: 36,
-        paddingHorizontal: 24,
-        paddingBottom: 24,
-        borderBottomLeftRadius: 28,
-        borderBottomRightRadius: 28,
+        ...GlobalStyleValues.heroHeader,
     },
     brandRow: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
+        ...GlobalStyleValues.heroBrandRow,
     },
     brandBadge: {
-        flexDirection: "row",
-        alignItems: "center",
+        ...GlobalStyleValues.heroBrandBadge,
     },
     brandDot: {
-        width: 22,
-        height: 22,
-        borderRadius: 11,
-        backgroundColor: "#55D4A2",
+        ...GlobalStyleValues.heroBrandDot,
     },
     brandText: {
-        marginLeft: 10,
-        color: "#FFFFFF",
-        fontSize: 16,
-        letterSpacing: 1.5,
-        fontWeight: "700",
+        ...GlobalStyleValues.heroBrandText,
     },
     headerTitle: {
-        marginTop: 16,
-        color: "#FFFFFF",
-        fontSize: 26,
-        fontWeight: "700",
+        ...GlobalStyleValues.heroHeaderTitle,
+    },
+    headerSubtitle: {
+        ...GlobalStyleValues.heroHeaderSubtitle,
     },
     section: {
         marginTop: 20,
         paddingHorizontal: 20,
     },
     sectionTitle: {
-        fontSize: 16,
-        color: "#1E2238",
-        fontWeight: "700",
-        marginBottom: 12,
+        ...GlobalStyleValues.sectionTitleMd,
     },
     cardSectionTitle: {
-        fontSize: 16,
-        color: "#1E2238",
-        fontWeight: "700",
-        marginBottom: 12,
+        ...GlobalStyleValues.sectionTitleMd,
         alignSelf: "flex-start",
+    },
+    trendChart: {
+        marginVertical: 8,
+        borderRadius: 16,
     },
     metricsGrid: {
         flexDirection: "row",
@@ -243,16 +220,11 @@ const styles = StyleSheet.create({
         flexWrap: "wrap",
     },
     metricCard: {
-        backgroundColor: "#FFFFFF",
+        ...GlobalStyleValues.elevatedCard,
         borderRadius: 16,
         padding: 14,
         width: "23%",
         alignItems: "center",
-        shadowColor: "#1E1B4B",
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
-        shadowOffset: { width: 0, height: 6 },
-        elevation: 3,
     },
     iconBadge: {
         width: 38,
@@ -275,14 +247,9 @@ const styles = StyleSheet.create({
         fontWeight: "600",
     },
     chartCard: {
-        backgroundColor: "#FFFFFF",
+        ...GlobalStyleValues.elevatedCard,
         borderRadius: 16,
         padding: 16,
-        shadowColor: "#1E1B4B",
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
-        shadowOffset: { width: 0, height: 6 },
-        elevation: 3,
         alignItems: "center",
     },
     twoColumnSection: {
@@ -377,6 +344,17 @@ const styles = StyleSheet.create({
         shadowRadius: 8,
         shadowOffset: { width: 0, height: 4 },
         elevation: 4,
+    },
+    chartCardStretch: {
+        backgroundColor: "#FFFFFF",
+        borderRadius: 16,
+        padding: 18,
+        shadowColor: "#1E1B4B",
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 6 },
+        elevation: 3,
+        alignItems: "stretch",
     },
     primaryButtonText: {
         color: "#FFFFFF",

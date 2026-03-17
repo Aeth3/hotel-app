@@ -30,25 +30,92 @@
             "number": "101",
             "type": "King",
             "status": "Occupied",
-            "color": "#3B3E9F"
+            "color": "#3B3E9F",
+            "lastEditedAt": "2026-03-11T08:30:00Z"
         },
         {
             "number": "102",
             "type": "Twin",
             "status": "Cleaning",
-            "color": "#2EAE7E"
+            "color": "#2EAE7E",
+            "lastEditedAt": "2026-03-11T09:05:00Z"
         },
         {
             "number": "103",
             "type": "Queen",
             "status": "Vacant",
-            "color": "#8ADCC1"
+            "color": "#8ADCC1",
+            "lastEditedAt": "2026-03-10T16:20:00Z"
         },
         {
             "number": "104",
             "type": "Suite",
-            "status": "O.O.O",
-            "color": "#F39B3D"
+            "status": "Out of Order",
+            "color": "#F39B3D",
+            "lastEditedAt": "2026-03-09T12:15:00Z"
+        },
+        {
+            "number": "105",
+            "type": "Deluxe King",
+            "status": "Occupied",
+            "color": "#3B3E9F",
+            "lastEditedAt": "2026-03-11T10:10:00Z"
+        },
+        {
+            "number": "106",
+            "type": "Twin",
+            "status": "Vacant",
+            "color": "#8ADCC1",
+            "lastEditedAt": "2026-03-10T11:40:00Z"
+        },
+        {
+            "number": "107",
+            "type": "Junior Suite",
+            "status": "Cleaning",
+            "color": "#2EAE7E",
+            "lastEditedAt": "2026-03-11T07:55:00Z"
+        },
+        {
+            "number": "108",
+            "type": "Queen",
+            "status": "Occupied",
+            "color": "#3B3E9F",
+            "lastEditedAt": "2026-03-08T18:05:00Z"
+        },
+        {
+            "number": "109",
+            "type": "Accessible King",
+            "status": "Vacant",
+            "color": "#8ADCC1",
+            "lastEditedAt": "2026-03-11T09:40:00Z"
+        },
+        {
+            "number": "110",
+            "type": "Presidential Suite",
+            "status": "Out of Order",
+            "color": "#F39B3D",
+            "lastEditedAt": "2026-03-07T14:25:00Z"
+        },
+        {
+            "number": "111",
+            "type": "King",
+            "status": "Out of Service",
+            "color": "#C0392B",
+            "lastEditedAt": "2026-03-10T08:00:00Z"
+        },
+        {
+            "number": "112",
+            "type": "Twin",
+            "status": "Out of Service",
+            "color": "#C0392B",
+            "lastEditedAt": "2026-03-09T15:30:00Z"
+        },
+        {
+            "number": "113",
+            "type": "Queen",
+            "status": "Out of Service",
+            "color": "#C0392B",
+            "lastEditedAt": "2026-03-08T11:45:00Z"
         }
     ]
 }

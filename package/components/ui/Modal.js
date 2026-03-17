@@ -105,11 +105,8 @@ export default function CustomModal({
                             showsVerticalScrollIndicator={true}
                             nestedScrollEnabled
                         >
-                            
-
-                            {message ? <Text style={styles.message}>{message}</Text> : children}
-
-
+                            {message && <Text style={styles.message}>{message}</Text>}
+                            {children}
                         </ScrollView>
                         <View style={styles.buttonRow}>
                             {showCancel && (

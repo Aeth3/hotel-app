@@ -12,12 +12,14 @@ import LinearGradient from 'react-native-linear-gradient';
 import { MessageCircle, Search } from 'lucide-react-native';
 import Screen from '../../../components/layout/Screen';
 import { useMessagingController } from './controllers/MessagingController';
+import { GlobalStyleValues } from '../../../theme/GlobalStyles';
 
 export default function MessagingScreen() {
     const {
         searchText,
         filteredConversations,
         handleSearch,
+        handleOpenConversation,
         unreadCount,
     } = useMessagingController();
 
@@ -27,6 +29,7 @@ export default function MessagingScreen() {
                 styles.conversationItem,
                 item.unread && styles.unreadConversation,
             ]}
+            onPress={() => handleOpenConversation(item)}
         >
             <View style={styles.avatarContainer}>
                 <Text style={styles.avatar}>{item.avatar}</Text>
@@ -49,7 +52,7 @@ export default function MessagingScreen() {
                 </Text>
             </View>
 
-            <TouchableOpacity style={styles.actionButton}>
+            <TouchableOpacity style={styles.actionButton} onPress={() => handleOpenConversation(item)}>
                 <MessageCircle size={16} color="#1E2238" />
             </TouchableOpacity>
         </TouchableOpacity>
@@ -70,6 +73,7 @@ export default function MessagingScreen() {
                         </View>
                     </View>
                     <Text style={styles.headerTitle}>Messages</Text>
+                    <Text style={styles.headerSubtitle}>Track guest conversations, service requests, and unread updates.</Text>
                 </LinearGradient>
 
                 {unreadCount > 0 && (
@@ -145,39 +149,25 @@ const styles = StyleSheet.create({
         backgroundColor: '#F6F7FB',
     },
     header: {
-        paddingTop: 36,
-        paddingHorizontal: 24,
-        paddingBottom: 24,
-        borderBottomLeftRadius: 28,
-        borderBottomRightRadius: 28,
+        ...GlobalStyleValues.heroHeader,
     },
     brandRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
+        ...GlobalStyleValues.heroBrandRow,
     },
     brandBadge: {
-        flexDirection: 'row',
-        alignItems: 'center',
+        ...GlobalStyleValues.heroBrandBadge,
     },
     brandDot: {
-        width: 22,
-        height: 22,
-        borderRadius: 11,
-        backgroundColor: '#55D4A2',
+        ...GlobalStyleValues.heroBrandDot,
     },
     brandText: {
-        marginLeft: 10,
-        color: '#FFFFFF',
-        fontSize: 16,
-        letterSpacing: 1.5,
-        fontWeight: '700',
+        ...GlobalStyleValues.heroBrandText,
     },
     headerTitle: {
-        marginTop: 16,
-        color: '#FFFFFF',
-        fontSize: 26,
-        fontWeight: '700',
+        ...GlobalStyleValues.heroHeaderTitle,
+    },
+    headerSubtitle: {
+        ...GlobalStyleValues.heroHeaderSubtitle,
     },
     section: {
         marginTop: 16,

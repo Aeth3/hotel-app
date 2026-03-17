@@ -54,6 +54,70 @@ export const logTableColumns = (tableName: any) => {
     });
 };
 
+const executeSql = (sql: string, params: any[] = []) =>
+    new Promise((resolve, reject) => {
+        db.transaction((tx) => {
+            tx.executeSql(
+                sql,
+                params,
+                (_, result) => resolve(result),
+                (_, error) => {
+                    reject(error);
+                    return true;
+                }
+            );
+        });
+    });
+
+export const logAllTables = async (rowLimit = 200) => {
+    try {
+        const tablesResult: any = await executeSql(
+            `SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name`
+        );
+        const tableNames = [];
+        for (let i = 0; i < tablesResult.rows.length; i++) {
+            tableNames.push(tablesResult.rows.item(i).name);
+        }
+
+        for (const tableName of tableNames) {
+            const rowsResult: any = await executeSql(
+                `SELECT * FROM ${tableName} LIMIT ?`,
+                [rowLimit]
+            );
+            const rows = [];
+            for (let i = 0; i < rowsResult.rows.length; i++) {
+                rows.push(rowsResult.rows.item(i));
+            }
+            console.log(
+                `[DB] ${tableName} rows=${rowsResult.rows.length}${rowsResult.rows.length === rowLimit ? " (truncated)" : ""}`,
+                rows
+            );
+        }
+    } catch (error) {
+        console.error("[DB] logAllTables failed:", error);
+    }
+};
+
+export const logTableRows = async (tableName: string, rowLimit = 200) => {
+    if (!tableName) return;
+    try {
+        const rowsResult: any = await executeSql(
+            `SELECT * FROM ${tableName} LIMIT ?`,
+            [rowLimit]
+        );
+        const rows = [];
+        for (let i = 0; i < rowsResult.rows.length; i++) {
+            rows.push(rowsResult.rows.item(i));
+        }
+        console.log(
+            `[DB] ${tableName} rows=${rowsResult.rows.length}${rowsResult.rows.length === rowLimit ? " (truncated)" : ""}`,
+            rows
+        );
+    } catch (error) {
+        console.error(`[DB] logTableRows failed for ${tableName}:`, error);
+    }
+};
+
 export const clearTableRecords = async (tableName: string) => {
     return new Promise((resolve, reject) => {
         if (!tableName) {

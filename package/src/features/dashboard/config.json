@@ -73,13 +73,13 @@
             "percentage": 20
         },
         {
-            "label": "OOO",
+            "label": "Out of Order",
             "value": 10,
             "color": "#FFD93D",
             "percentage": 10
         },
         {
-            "label": "OOS",
+            "label": "Out of Service",
             "value": 5,
             "color": "#FFA500",
             "percentage": 5
@@ -88,21 +88,25 @@
     "revenueSources": [
         {
             "label": "OTA",
+            "amount": 24300,
             "height": 60,
             "color": "#334155"
         },
         {
             "label": "Website",
+            "amount": 28150,
             "height": 75,
             "color": "#21C48B"
         },
         {
             "label": "Direct",
+            "amount": 12890,
             "height": 50,
             "color": "#F6A046"
         },
         {
             "label": "Other",
+            "amount": 7090,
             "height": 40,
             "color": "#FFD93D"
         }

@@ -1,4 +1,4 @@
-import { View } from "react-native"
+import { StyleSheet, View } from "react-native"
 import Screen from "../../../components/layout/Screen"
 import SearchBar from "../../../components/ui/SearchBar"
 import { useLoansController } from "./controllers/LoansController"
@@ -9,8 +9,8 @@ export default function LoansScreen() {
     const { config, builderProps } = useLoansController()
 
 
-    return <Screen style={{ padding: 12 }}>
-        <View style={{ flex: 1 }}>
+    return <Screen style={styles.screen}>
+        <View style={styles.container}>
             <Builder components={config.components} config={config} props={builderProps} />
         </View>
         {builderProps.filterSheet.Sheet}
@@ -18,3 +18,12 @@ export default function LoansScreen() {
         {builderProps.alertModal}
     </Screen>
 }
+
+const styles = StyleSheet.create({
+    screen: {
+        padding: 12,
+    },
+    container: {
+        flex: 1,
+    },
+});
